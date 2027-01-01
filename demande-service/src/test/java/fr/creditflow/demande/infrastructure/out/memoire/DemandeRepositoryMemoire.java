@@ -6,9 +6,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import org.springframework.stereotype.Component;
 
-@Component
 public class DemandeRepositoryMemoire implements DemandeRepository {
 
     private final Map<UUID, Demande> demandes = new ConcurrentHashMap<>();

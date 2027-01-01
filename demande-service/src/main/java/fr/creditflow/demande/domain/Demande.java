@@ -37,6 +37,14 @@ public class Demande {
         return new Demande(UUID.randomUUID(), montant, dureeEnMois, situation);
     }
 
+    public static Demande reconstituer(
+            UUID id, BigDecimal montant, int dureeEnMois,
+            SituationFinanciere situation, StatutDemande statut) {
+        Demande demande = new Demande(id, montant, dureeEnMois, situation);
+        demande.statut = statut;
+        return demande;
+    }
+
     public UUID id() { return id; }
     public BigDecimal montant() { return montant; }
     public int dureeEnMois() { return dureeEnMois; }

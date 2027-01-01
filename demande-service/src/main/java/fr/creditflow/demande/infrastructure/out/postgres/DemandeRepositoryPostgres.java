@@ -6,7 +6,6 @@ import fr.creditflow.demande.application.port.out.RechercherDemandes;
 import fr.creditflow.demande.domain.Demande;
 import fr.creditflow.demande.domain.SituationFinanciere;
 import fr.creditflow.demande.domain.StatutDemande;
-import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.domain.Page;
@@ -54,7 +53,8 @@ public class DemandeRepositoryPostgres implements DemandeRepository, RechercherD
                 demande.dureeEnMois(),
                 demande.situation().revenusMensuels(),
                 demande.situation().chargesMensuelles(),
-                demande.statut());
+                demande.statut(),
+                demande.motifDecision());
     }
 
     private Demande versDomaine(DemandeEntite entite) {
@@ -66,6 +66,7 @@ public class DemandeRepositoryPostgres implements DemandeRepository, RechercherD
                 entite.getMontant(),
                 entite.getDureeEnMois(),
                 situation,
-                entite.getStatut());
+                entite.getStatut(),
+                entite.getMotifDecision());
     }
 }

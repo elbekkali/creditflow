@@ -1,5 +1,6 @@
 package fr.creditflow.demande.infrastructure.in.rest;
 
+import fr.creditflow.demande.domain.DecisionImpossibleException;
 import fr.creditflow.demande.domain.DemandeIntrouvableException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
@@ -17,5 +18,10 @@ public class GestionErreurs {
     @ExceptionHandler(DemandeIntrouvableException.class)
     ProblemDetail demandeIntrouvable(DemandeIntrouvableException erreur) {
         return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, erreur.getMessage());
+    }
+
+    @ExceptionHandler(DecisionImpossibleException.class)
+    ProblemDetail decisionImpossible(DecisionImpossibleException erreur) {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, erreur.getMessage());
     }
 }

@@ -1,8 +1,8 @@
 package fr.creditflow.demande.domain;
 
 import java.math.BigDecimal;
-import java.util.UUID;
 import java.util.Objects;
+import java.util.UUID;
 
 public class Demande {
 
@@ -13,6 +13,7 @@ public class Demande {
     private final int dureeEnMois;
     private final SituationFinanciere situation;
     private StatutDemande statut = StatutDemande.BROUILLON;
+    private String motifDecision;
 
     private Demande(UUID id, BigDecimal montant, int dureeEnMois, SituationFinanciere situation) {
         this.id = id;
@@ -31,17 +32,16 @@ public class Demande {
         if (dureeEnMois <= 0) {
             throw new IllegalArgumentException("La durée doit être supérieure à 0");
         }
-
         Objects.requireNonNull(situation, "La situation financière est obligatoire");
-
         return new Demande(UUID.randomUUID(), montant, dureeEnMois, situation);
     }
 
     public static Demande reconstituer(
             UUID id, BigDecimal montant, int dureeEnMois,
-            SituationFinanciere situation, StatutDemande statut) {
+            SituationFinanciere situation, StatutDemande statut, String motifDecision) {
         Demande demande = new Demande(id, montant, dureeEnMois, situation);
         demande.statut = statut;
+        demande.motifDecision = motifDecision;
         return demande;
     }
 
@@ -50,11 +50,27 @@ public class Demande {
     public int dureeEnMois() { return dureeEnMois; }
     public SituationFinanciere situation() { return situation; }
     public StatutDemande statut() { return statut; }
+    public String motifDecision() { return motifDecision; }
 
     public void soumettre() { changerStatut(StatutDemande.SOUMISE); }
     public void mettreAEtude() { changerStatut(StatutDemande.A_ETUDIER); }
     public void accepter() { changerStatut(StatutDemande.ACCEPTEE); }
     public void refuser() { changerStatut(StatutDemande.REFUSEE); }
+
+    /** Décision prise par un conseiller, après l'avis « à étudier » du scoring. */
+    public void decider(DecisionConseiller decision, String motif) {
+        if (statut != StatutDemande.A_ETUDIER) {
+            throw new DecisionImpossibleException();
+        }
+        if (decision == DecisionConseiller.REFUSER && (motif == null || motif.isBlank())) {
+            throw new IllegalArgumentException("Le motif est obligatoire pour un refus");
+        }
+        switch (decision) {
+            case ACCEPTER -> accepter();
+            case REFUSER -> refuser();
+        }
+        motifDecision = motif;
+    }
 
     private void changerStatut(StatutDemande cible) {
         if (!statut.peutPasserA(cible)) {

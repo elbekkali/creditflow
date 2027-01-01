@@ -23,6 +23,7 @@ class DemandeEntite {
     private BigDecimal chargesMensuelles;
     @Enumerated(EnumType.STRING)
     private StatutDemande statut;
+    private String motifDecision;
     @Column(insertable = false, updatable = false)
     private Instant creeLe;
 
@@ -30,13 +31,15 @@ class DemandeEntite {
     }
 
     DemandeEntite(UUID id, BigDecimal montant, int dureeEnMois,
-            BigDecimal revenusMensuels, BigDecimal chargesMensuelles, StatutDemande statut) {
+            BigDecimal revenusMensuels, BigDecimal chargesMensuelles,
+            StatutDemande statut, String motifDecision) {
         this.id = id;
         this.montant = montant;
         this.dureeEnMois = dureeEnMois;
         this.revenusMensuels = revenusMensuels;
         this.chargesMensuelles = chargesMensuelles;
         this.statut = statut;
+        this.motifDecision = motifDecision;
     }
 
     UUID getId() { return id; }
@@ -45,4 +48,5 @@ class DemandeEntite {
     BigDecimal getRevenusMensuels() { return revenusMensuels; }
     BigDecimal getChargesMensuelles() { return chargesMensuelles; }
     StatutDemande getStatut() { return statut; }
+    String getMotifDecision() { return motifDecision; }
 }

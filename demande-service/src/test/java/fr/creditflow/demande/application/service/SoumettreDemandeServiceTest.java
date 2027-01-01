@@ -18,7 +18,8 @@ class SoumettreDemandeServiceTest {
     private final DemandeRepositoryEnMemoire repository = new DemandeRepositoryEnMemoire();
     private final List<DemandeSoumise> evenements = new ArrayList<>();
     private final SoumettreDemandeService service =
-            new SoumettreDemandeService(repository, evenements::add);
+            new SoumettreDemandeService(repository, evenements::add,
+                    new SimulerCreditService(new BigDecimal("5")));
 
     @Test
     void enregistreUneDemandeSoumise() {
@@ -36,6 +37,7 @@ class SoumettreDemandeServiceTest {
         assertThat(evenements).hasSize(1);
         assertThat(evenements.getFirst().idDemande()).isEqualTo(id);
         assertThat(evenements.getFirst().idEvenement()).isNotNull();
+        assertThat(evenements.getFirst().mensualite()).isEqualByComparingTo("230.29");
     }
 
     @Test

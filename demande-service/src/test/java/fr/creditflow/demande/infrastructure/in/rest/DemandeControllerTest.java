@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import fr.creditflow.demande.application.port.out.PublierEvenement;
+import fr.creditflow.demande.infrastructure.config.CasUsageConfiguration;
 import fr.creditflow.demande.infrastructure.config.DemandeConfiguration;
 import fr.creditflow.demande.infrastructure.out.memoire.DemandeRepositoryMemoire;
 import org.junit.jupiter.api.Test;
@@ -19,7 +20,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 @WebMvcTest(DemandeController.class)
-@Import({DemandeConfiguration.class, DemandeRepositoryMemoire.class})
+@Import({CasUsageConfiguration.class, DemandeConfiguration.class, DemandeRepositoryMemoire.class})
 class DemandeControllerTest {
 
     private static final String DEMANDE_VALIDE = """

@@ -1,6 +1,7 @@
 package fr.creditflow.demande.infrastructure.config;
 
 import fr.creditflow.demande.application.port.in.ConsulterDemandeUseCase;
+import fr.creditflow.demande.application.port.in.SimulerCreditUseCase;
 import fr.creditflow.demande.application.port.in.SoumettreDemandeUseCase;
 import fr.creditflow.demande.application.port.out.DemandeRepository;
 import fr.creditflow.demande.application.port.out.PublierEvenement;
@@ -14,8 +15,10 @@ public class DemandeConfiguration {
 
     @Bean
     SoumettreDemandeUseCase soumettreDemandeUseCase(
-            DemandeRepository demandeRepository, PublierEvenement publierEvenement) {
-        return new SoumettreDemandeService(demandeRepository, publierEvenement);
+            DemandeRepository demandeRepository,
+            PublierEvenement publierEvenement,
+            SimulerCreditUseCase simulerCredit) {
+        return new SoumettreDemandeService(demandeRepository, publierEvenement, simulerCredit);
     }
 
     @Bean

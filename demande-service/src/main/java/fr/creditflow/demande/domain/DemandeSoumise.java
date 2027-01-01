@@ -11,9 +11,10 @@ public record DemandeSoumise(
         BigDecimal montant,
         int dureeEnMois,
         BigDecimal revenusMensuels,
-        BigDecimal chargesMensuelles) {
+        BigDecimal chargesMensuelles,
+        BigDecimal mensualite) {
 
-    public static DemandeSoumise depuis(Demande demande) {
+    public static DemandeSoumise depuis(Demande demande, BigDecimal mensualite) {
         return new DemandeSoumise(
                 UUID.randomUUID(),
                 Instant.now(),
@@ -21,6 +22,7 @@ public record DemandeSoumise(
                 demande.montant(),
                 demande.dureeEnMois(),
                 demande.situation().revenusMensuels(),
-                demande.situation().chargesMensuelles());
+                demande.situation().chargesMensuelles(),
+                mensualite);
     }
 }

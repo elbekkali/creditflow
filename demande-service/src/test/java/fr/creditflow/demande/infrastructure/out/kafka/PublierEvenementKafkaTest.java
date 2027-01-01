@@ -35,7 +35,7 @@ class PublierEvenementKafkaTest {
     void envoieLEvenementEnJsonDansLeTopic() {
         Demande demande = Demande.creer(new BigDecimal("10000"), 48,
                 new SituationFinanciere(new BigDecimal("2500"), new BigDecimal("600")));
-        DemandeSoumise evenement = DemandeSoumise.depuis(demande);
+        DemandeSoumise evenement = DemandeSoumise.depuis(demande, new BigDecimal("230.29"));
 
         publierEvenement.publier(evenement);
 

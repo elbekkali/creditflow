@@ -2,12 +2,13 @@ import { CurrencyPipe, DatePipe, DecimalPipe } from '@angular/common';
 import { Component, inject, input } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
+import { DecisionDemande } from './decision-demande';
 import { DemandeApi } from './demande-api';
 import { LIBELLES_AVIS, LIBELLES_STATUT } from './demande.model';
 
 @Component({
   selector: 'app-detail-demande',
-  imports: [CurrencyPipe, DatePipe, DecimalPipe, RouterLink],
+  imports: [CurrencyPipe, DatePipe, DecimalPipe, DecisionDemande, RouterLink],
   templateUrl: './detail-demande.html',
   styleUrl: './detail-demande.css',
 })

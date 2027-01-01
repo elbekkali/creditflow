@@ -22,6 +22,8 @@ export interface PageDemandes {
   total: number;
 }
 
+export type Decision = 'ACCEPTER' | 'REFUSER';
+
 export type Avis = 'FAVORABLE' | 'A_ETUDIER' | 'DEFAVORABLE';
 
 export const LIBELLES_AVIS: Record<Avis, string> = {

@@ -54,3 +54,7 @@
     <p>Cette demande n'a pas encore été évaluée.</p>
   }
 </section>
+
+@if (demande.hasValue() && demande.value().statut === 'A_ETUDIER') {
+  <app-decision-demande [id]="id()" (decidee)="demande.reload()" />
+}

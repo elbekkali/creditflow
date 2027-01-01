@@ -68,6 +68,21 @@ describe('DetailDemande', () => {
     expect(contenu).toContain('Non inscrit');
   });
 
+  it('recharge la demande après la décision', async () => {
+    scoring().flush(DOSSIER);
+    expect(await texte()).toContain('Votre décision');
+
+    const boutons: HTMLButtonElement[] = [...fixture.nativeElement.querySelectorAll('button')];
+    boutons.find((bouton) => bouton.textContent?.includes('Accepter'))!.click();
+    http.expectOne(`/api/demandes/${ID}/decision`).flush(null);
+    fixture.detectChanges();
+    http.expectOne(`/api/demandes/${ID}`).flush({ ...DEMANDE, statut: 'ACCEPTEE' });
+
+    const contenu = await texte();
+    expect(contenu).toContain('Acceptée');
+    expect(contenu).not.toContain('Votre décision');
+  });
+
   it("indique qu'une demande n'est pas encore évaluée", async () => {
     scoring().flush(null, { status: 404, statusText: 'Introuvable' });
 

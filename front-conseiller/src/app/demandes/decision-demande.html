@@ -1,0 +1,21 @@
+<section aria-labelledby="titre-decision">
+  <h2 id="titre-decision">Votre décision</h2>
+
+  <label for="motif">Motif <small>(obligatoire pour un refus)</small></label>
+  <textarea
+    id="motif"
+    rows="3"
+    maxlength="500"
+    aria-describedby="erreur-decision"
+    [formControl]="motif"
+  ></textarea>
+
+  <p id="erreur-decision" class="erreur" aria-live="polite">{{ erreur() }}</p>
+
+  <div class="actions">
+    <button type="button" class="principal" [disabled]="enCours()" (click)="accepter()">
+      Accepter
+    </button>
+    <button type="button" [disabled]="enCours()" (click)="refuser()">Refuser</button>
+  </div>
+</section>

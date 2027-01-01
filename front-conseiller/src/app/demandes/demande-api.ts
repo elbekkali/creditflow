@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, catchError, of, throwError } from 'rxjs';
-import { Demande, DossierScoring, PageDemandes, StatutDemande } from './demande.model';
+import { Decision, Demande, DossierScoring, PageDemandes, StatutDemande } from './demande.model';
 
 @Injectable({ providedIn: 'root' })
 export class DemandeApi {
@@ -17,6 +17,13 @@ export class DemandeApi {
 
   consulter(id: string): Observable<Demande> {
     return this.http.get<Demande>(`/api/demandes/${id}`);
+  }
+
+  decider(id: string, decision: Decision, motif: string): Observable<void> {
+    return this.http.post<void>(`/api/demandes/${id}/decision`, {
+      decision,
+      motif: motif || null,
+    });
   }
 
   /** Renvoie null tant que la demande n'a pas été évaluée. */

@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: demande-service
+  mvc:
+    problemdetails:
+      enabled: true
+
+creditflow:
+  taux-annuel: 5.0

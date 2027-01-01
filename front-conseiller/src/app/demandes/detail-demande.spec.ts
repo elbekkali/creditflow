@@ -68,6 +68,24 @@ describe('DetailDemande', () => {
     expect(contenu).toContain('Non inscrit');
   });
 
+  it("affiche le motif d'un refus", async () => {
+    scoring().flush(DOSSIER);
+    expect(await texte()).not.toContain('Motif de la décision');
+
+    fixture.componentRef.setInput('id', 'demande-refusee');
+    fixture.detectChanges();
+    http.expectOne('/api/scorings/demande-refusee').flush(DOSSIER);
+    http.expectOne('/api/demandes/demande-refusee').flush({
+      ...DEMANDE,
+      statut: 'REFUSEE',
+      motifDecision: 'Revenus trop irréguliers',
+    });
+
+    const contenu = await texte();
+    expect(contenu).toContain('Motif de la décision');
+    expect(contenu).toContain('Revenus trop irréguliers');
+  });
+
   it('recharge la demande après la décision', async () => {
     scoring().flush(DOSSIER);
     expect(await texte()).toContain('Votre décision');

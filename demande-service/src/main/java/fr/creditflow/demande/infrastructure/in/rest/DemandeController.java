@@ -54,12 +54,13 @@ public class DemandeController {
     @ApiResponse(responseCode = "404", description = "Demande inconnue",
         content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     @GetMapping("/{id}")
-    public DemandeReponse consulter(@PathVariable UUID id) {
+    public DetailDemandeReponse consulter(@PathVariable UUID id) {
         Demande demande = consulterDemande.consulter(id);
-        return new DemandeReponse(
+        return new DetailDemandeReponse(
                 demande.id(),
                 demande.statut(),
                 demande.montant(),
-                demande.dureeEnMois());
+                demande.dureeEnMois(),
+                demande.motifDecision());
     }
 }

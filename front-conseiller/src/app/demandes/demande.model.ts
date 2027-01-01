@@ -13,6 +13,8 @@ export interface Demande {
   statut: StatutDemande;
   montant: number;
   dureeEnMois: number;
+  /** Présent seulement dans le détail d'une demande. */
+  motifDecision?: string | null;
 }
 
 export interface PageDemandes {

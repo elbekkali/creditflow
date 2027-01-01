@@ -1,0 +1,12 @@
+header {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid #d9e0e7;
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem;
+}

@@ -1,0 +1,53 @@
+<h1>Demandes de crédit</h1>
+
+<label>
+  Statut
+  <select #choix (change)="changerStatut(choix.value)">
+    @for (valeur of statuts; track valeur) {
+      <option [value]="valeur" [selected]="valeur === statut()">{{ libelles[valeur] }}</option>
+    }
+    <option value="">Tous</option>
+  </select>
+</label>
+
+@if (resultat.error()) {
+  <p role="alert" class="erreur">
+    Impossible de charger les demandes.
+    <button type="button" (click)="resultat.reload()">Réessayer</button>
+  </p>
+} @else if (resultat.hasValue()) {
+  @if (resultat.value().demandes.length === 0) {
+    <p>Aucune demande pour ce statut.</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Référence</th>
+          <th scope="col" class="nombre">Montant</th>
+          <th scope="col" class="nombre">Durée</th>
+          <th scope="col">Statut</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (demande of resultat.value().demandes; track demande.id) {
+          <tr>
+            <td>{{ demande.id.slice(0, 8) }}</td>
+            <td class="nombre">{{ demande.montant | currency: 'EUR' }}</td>
+            <td class="nombre">{{ demande.dureeEnMois }} mois</td>
+            <td>{{ libelles[demande.statut] }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+
+  <nav aria-label="Pagination">
+    <button type="button" [disabled]="page() === 0" (click)="pagePrecedente()">Précédent</button>
+    <span>Page {{ page() + 1 }} sur {{ nombreDePages() }}</span>
+    <button type="button" [disabled]="page() + 1 >= nombreDePages()" (click)="pageSuivante()">
+      Suivant
+    </button>
+  </nav>
+} @else {
+  <p role="status">Chargement…</p>
+}

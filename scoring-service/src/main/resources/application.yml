@@ -6,6 +6,12 @@ spring:
     consumer:
       group-id: scoring-service
       auto-offset-reset: earliest
+  mongodb:
+    uri: ${MONGO_URI:mongodb://creditflow:creditflow@localhost:27017/scoring?authSource=admin}
+  data:
+    mongodb:
+      representation:
+        big-decimal: decimal128
 
 creditflow:
   scoring:

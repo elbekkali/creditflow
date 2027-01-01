@@ -2,6 +2,7 @@ package fr.creditflow.scoring.infrastructure.config;
 
 import fr.creditflow.scoring.application.port.in.EvaluerDemandeUseCase;
 import fr.creditflow.scoring.application.port.out.ConsulterFicp;
+import fr.creditflow.scoring.application.port.out.DossierScoringRepository;
 import fr.creditflow.scoring.application.service.EvaluerDemandeService;
 import fr.creditflow.scoring.domain.ReglesOctroi;
 import java.math.BigDecimal;
@@ -21,7 +22,9 @@ public class ScoringConfiguration {
 
     @Bean
     EvaluerDemandeUseCase evaluerDemandeUseCase(
-            ConsulterFicp consulterFicp, ReglesOctroi reglesOctroi) {
-        return new EvaluerDemandeService(consulterFicp, reglesOctroi);
+            ConsulterFicp consulterFicp,
+            ReglesOctroi reglesOctroi,
+            DossierScoringRepository dossierRepository) {
+        return new EvaluerDemandeService(consulterFicp, reglesOctroi, dossierRepository);
     }
 }

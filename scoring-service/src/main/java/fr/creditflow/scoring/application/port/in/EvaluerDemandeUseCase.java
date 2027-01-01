@@ -1,8 +1,8 @@
 package fr.creditflow.scoring.application.port.in;
 
-import fr.creditflow.scoring.domain.TauxEndettement;
+import fr.creditflow.scoring.domain.Evaluation;
 
 public interface EvaluerDemandeUseCase {
 
-    TauxEndettement evaluer(DemandeAEvaluer demande);
+    Evaluation evaluer(DemandeAEvaluer demande);
 }

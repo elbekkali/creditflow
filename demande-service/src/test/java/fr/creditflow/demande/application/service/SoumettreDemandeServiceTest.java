@@ -5,20 +5,24 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import fr.creditflow.demande.application.port.in.SoumettreDemandeCommande;
 import fr.creditflow.demande.domain.Demande;
+import fr.creditflow.demande.domain.DemandeSoumise;
 import fr.creditflow.demande.domain.StatutDemande;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
 class SoumettreDemandeServiceTest {
 
     private final DemandeRepositoryEnMemoire repository = new DemandeRepositoryEnMemoire();
-    private final SoumettreDemandeService service = new SoumettreDemandeService(repository);
+    private final List<DemandeSoumise> evenements = new ArrayList<>();
+    private final SoumettreDemandeService service =
+            new SoumettreDemandeService(repository, evenements::add);
 
     @Test
     void enregistreUneDemandeSoumise() {
-        UUID id = service.soumettre(new SoumettreDemandeCommande(
-                new BigDecimal("10000"), 48, new BigDecimal("2500"), new BigDecimal("600")));
+        UUID id = service.soumettre(commande("10000"));
 
         Demande demande = repository.trouverParId(id).orElseThrow();
         assertThat(demande.statut()).isEqualTo(StatutDemande.SOUMISE);
@@ -26,11 +30,25 @@ class SoumettreDemandeServiceTest {
     }
 
     @Test
-    void nEnregistrePasUneDemandeInvalide() {
-        assertThatThrownBy(() -> service.soumettre(new SoumettreDemandeCommande(
-                BigDecimal.ZERO, 48, new BigDecimal("2500"), new BigDecimal("600"))))
+    void publieUnEvenementPourLaDemande() {
+        UUID id = service.soumettre(commande("10000"));
+
+        assertThat(evenements).hasSize(1);
+        assertThat(evenements.getFirst().idDemande()).isEqualTo(id);
+        assertThat(evenements.getFirst().idEvenement()).isNotNull();
+    }
+
+    @Test
+    void neFaitRienSiLaDemandeEstInvalide() {
+        assertThatThrownBy(() -> service.soumettre(commande("0")))
                 .isInstanceOf(IllegalArgumentException.class);
 
         assertThat(repository.nombre()).isZero();
+        assertThat(evenements).isEmpty();
+    }
+
+    private SoumettreDemandeCommande commande(String montant) {
+        return new SoumettreDemandeCommande(
+                new BigDecimal(montant), 48, new BigDecimal("2500"), new BigDecimal("600"));
     }
 }

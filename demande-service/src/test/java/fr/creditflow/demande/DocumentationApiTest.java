@@ -13,7 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(PostgresDeTest.class)
+@Import(ConteneursDeTest.class)
 class DocumentationApiTest {
 
     @Autowired

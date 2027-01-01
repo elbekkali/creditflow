@@ -1,12 +1,14 @@
 package fr.creditflow.demande.infrastructure.out.postgres;
 
 import fr.creditflow.demande.domain.StatutDemande;
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
@@ -21,6 +23,8 @@ class DemandeEntite {
     private BigDecimal chargesMensuelles;
     @Enumerated(EnumType.STRING)
     private StatutDemande statut;
+    @Column(insertable = false, updatable = false)
+    private Instant creeLe;
 
     protected DemandeEntite() {
     }

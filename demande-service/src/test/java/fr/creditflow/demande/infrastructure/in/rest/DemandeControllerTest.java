@@ -1,5 +1,6 @@
 package fr.creditflow.demande.infrastructure.in.rest;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -19,15 +20,17 @@ import org.springframework.test.web.servlet.ResultActions;
 @Import({DemandeConfiguration.class, DemandeRepositoryMemoire.class})
 class DemandeControllerTest {
 
+    private static final String DEMANDE_VALIDE = """
+            {"montant": 10000, "dureeEnMois": 48,
+             "revenusMensuels": 2500, "chargesMensuelles": 600}
+            """;
+
     @Autowired
     private MockMvc mockMvc;
 
     @Test
     void renvoie201EtLIdentifiant() throws Exception {
-        envoyer("""
-                {"montant": 10000, "dureeEnMois": 48,
-                 "revenusMensuels": 2500, "chargesMensuelles": 600}
-                """)
+        envoyer(DEMANDE_VALIDE)
                 .andExpect(status().isCreated())
                 .andExpect(header().exists("Location"))
                 .andExpect(jsonPath("$.id").isNotEmpty());
@@ -49,6 +52,24 @@ class DemandeControllerTest {
                 {"montant": 10000, "dureeEnMois": 48, "chargesMensuelles": 600}
                 """)
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void renvoieLaDemandeDeposee() throws Exception {
+        String adresse = envoyer(DEMANDE_VALIDE)
+                .andReturn().getResponse().getHeader("Location");
+
+        mockMvc.perform(get(adresse))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.statut").value("SOUMISE"))
+                .andExpect(jsonPath("$.montant").value(10000));
+    }
+
+    @Test
+    void renvoie404SiLaDemandeEstInconnue() throws Exception {
+        mockMvc.perform(get("/demandes/00000000-0000-0000-0000-000000000000"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("Cette demande n'existe pas"));
     }
 
     private ResultActions envoyer(String json) throws Exception {

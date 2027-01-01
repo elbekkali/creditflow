@@ -14,6 +14,11 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.media.Content;
+import io.swagger.v3.oas.annotations.media.Schema;
+import org.springframework.http.ProblemDetail;
 
 @RestController
 @RequestMapping("/demandes")
@@ -29,6 +34,8 @@ public class DemandeController {
         this.consulterDemande = consulterDemande;
     }
 
+    @Operation(summary = "Déposer une demande de crédit")
+    @ApiResponse(responseCode = "201", description = "Demande créée")
     @PostMapping
     public ResponseEntity<DemandeCreeeReponse> soumettre(@Valid @RequestBody DemandeRequete requete) {
         SoumettreDemandeCommande commande = new SoumettreDemandeCommande(
@@ -42,6 +49,10 @@ public class DemandeController {
                 .body(new DemandeCreeeReponse(id));
     }
 
+    @Operation(summary = "Consulter une demande de crédit")
+    @ApiResponse(responseCode = "200", description = "Demande trouvée")
+    @ApiResponse(responseCode = "404", description = "Demande inconnue",
+        content = @Content(schema = @Schema(implementation = ProblemDetail.class)))
     @GetMapping("/{id}")
     public DemandeReponse consulter(@PathVariable UUID id) {
         Demande demande = consulterDemande.consulter(id);

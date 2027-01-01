@@ -6,3 +6,8 @@ spring:
     consumer:
       group-id: scoring-service
       auto-offset-reset: earliest
+
+creditflow:
+  scoring:
+    seuil-endettement: 35
+    plafond-endettement: 50

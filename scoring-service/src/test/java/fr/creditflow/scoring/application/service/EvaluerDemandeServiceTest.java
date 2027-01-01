@@ -7,6 +7,7 @@ import fr.creditflow.scoring.application.port.out.DossierScoring;
 import fr.creditflow.scoring.domain.Avis;
 import fr.creditflow.scoring.domain.Decision;
 import fr.creditflow.scoring.domain.ReglesOctroi;
+import fr.creditflow.scoring.domain.ScoringTermine;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +19,7 @@ class EvaluerDemandeServiceTest {
     private final ReglesOctroi regles =
             new ReglesOctroi(new BigDecimal("35"), new BigDecimal("50"));
     private final List<DossierScoring> dossiers = new ArrayList<>();
+    private final List<ScoringTermine> evenements = new ArrayList<>();
     private final DemandeAEvaluer demande = new DemandeAEvaluer(UUID.randomUUID(),
             new BigDecimal("3000"), new BigDecimal("700"), new BigDecimal("283.07"));
 
@@ -49,7 +51,16 @@ class EvaluerDemandeServiceTest {
         assertThat(dossier.decision()).isEqualTo(decision);
     }
 
+    @Test
+    void publieLeResultat() {
+        service(false).evaluer(demande);
+
+        assertThat(evenements).hasSize(1);
+        assertThat(evenements.getFirst().idDemande()).isEqualTo(demande.idDemande());
+        assertThat(evenements.getFirst().avis()).isEqualTo(Avis.FAVORABLE);
+    }
+
     private EvaluerDemandeService service(boolean fiche) {
-        return new EvaluerDemandeService(id -> fiche, regles, dossiers::add);
+        return new EvaluerDemandeService(id -> fiche, regles, dossiers::add, evenements::add);
     }
 }

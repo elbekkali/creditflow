@@ -10,6 +10,9 @@ spring:
     password: ${DB_PASSWORD:creditflow}
   kafka:
     bootstrap-servers: ${KAFKA_SERVERS:localhost:9092}
+    consumer:
+      group-id: demande-service
+      auto-offset-reset: earliest
   jpa:
     open-in-view: false
     hibernate:

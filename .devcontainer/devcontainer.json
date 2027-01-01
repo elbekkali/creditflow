@@ -1,0 +1,16 @@
+{
+  "name": "CréditFlow",
+  "image": "mcr.microsoft.com/devcontainers/universal:linux",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "vmware.vscode-boot-dev-pack",
+        "ms-azuretools.vscode-containers",
+        "humao.rest-client",
+        "redhat.vscode-yaml",
+        "sonarsource.sonarlint-vscode"
+      ]
+    }
+  }
+}

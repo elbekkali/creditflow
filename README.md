@@ -90,4 +90,9 @@ intégration continue, puis un batch COBOL pour le traitement des échéances.
 
 ## Ce que j'ai appris
 
-<!-- TODO : écris 3 phrases avec tes propres mots -->
+- **L'utilité des tests :** mon premier calcul de mensualité prenait un taux de 5 % pour
+  500 %. Le code compilait sans erreur, et c'est un test qui me l'a montré.
+- **L'intérêt de Kafka :** j'ai arrêté le service de scoring et continué à déposer des
+  demandes. Elles ont toutes été traitées à son redémarrage.
+- **Ce que je veux approfondir :** la fiabilité des échanges entre services, en particulier
+  le pattern outbox, pour ne perdre aucun événement si Kafka tombe en panne.

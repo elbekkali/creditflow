@@ -12,6 +12,7 @@ public class Demande {
     private final BigDecimal montant;
     private final int dureeEnMois;
     private final SituationFinanciere situation;
+    private StatutDemande statut = StatutDemande.BROUILLON;
 
     private Demande(UUID id, BigDecimal montant, int dureeEnMois, SituationFinanciere situation) {
         this.id = id;
@@ -40,6 +41,19 @@ public class Demande {
     public BigDecimal montant() { return montant; }
     public int dureeEnMois() { return dureeEnMois; }
     public SituationFinanciere situation() { return situation; }
+    public StatutDemande statut() { return statut; }
+
+    public void soumettre() { changerStatut(StatutDemande.SOUMISE); }
+    public void mettreAEtude() { changerStatut(StatutDemande.A_ETUDIER); }
+    public void accepter() { changerStatut(StatutDemande.ACCEPTEE); }
+    public void refuser() { changerStatut(StatutDemande.REFUSEE); }
+
+    private void changerStatut(StatutDemande cible) {
+        if (!statut.peutPasserA(cible)) {
+            throw new TransitionInterditeException(statut, cible);
+        }
+        statut = cible;
+    }
 
     @Override
     public boolean equals(Object autre) {

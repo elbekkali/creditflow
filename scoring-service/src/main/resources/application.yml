@@ -17,3 +17,6 @@ creditflow:
   scoring:
     seuil-endettement: 35
     plafond-endettement: 50
+
+server:
+  port: 8081

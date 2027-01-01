@@ -21,3 +21,25 @@ export interface PageDemandes {
   taille: number;
   total: number;
 }
+
+export type Avis = 'FAVORABLE' | 'A_ETUDIER' | 'DEFAVORABLE';
+
+export const LIBELLES_AVIS: Record<Avis, string> = {
+  FAVORABLE: 'Favorable',
+  A_ETUDIER: 'À étudier',
+  DEFAVORABLE: 'Défavorable',
+};
+
+export interface DossierScoring {
+  idDemande: string;
+  date: string;
+  revenusMensuels: number;
+  chargesMensuelles: number;
+  mensualite: number;
+  tauxEndettement: number;
+  ficheAuFicp: boolean;
+  seuil: number;
+  plafond: number;
+  avis: Avis;
+  motif: string;
+}

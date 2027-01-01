@@ -1,6 +1,7 @@
 import { CurrencyPipe } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { RouterLink } from '@angular/router';
 import { DemandeApi } from './demande-api';
 import { LIBELLES_STATUT, StatutDemande } from './demande.model';
 
@@ -8,7 +9,7 @@ const TAILLE_PAGE = 10;
 
 @Component({
   selector: 'app-liste-demandes',
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, RouterLink],
   templateUrl: './liste-demandes.html',
   styleUrl: './liste-demandes.css',
 })

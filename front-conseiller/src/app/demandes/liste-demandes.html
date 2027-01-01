@@ -31,7 +31,9 @@
       <tbody>
         @for (demande of resultat.value().demandes; track demande.id) {
           <tr>
-            <td>{{ demande.id.slice(0, 8) }}</td>
+            <td>
+              <a [routerLink]="['/demandes', demande.id]">{{ demande.id.slice(0, 8) }}</a>
+            </td>
             <td class="nombre">{{ demande.montant | currency: 'EUR' }}</td>
             <td class="nombre">{{ demande.dureeEnMois }} mois</td>
             <td>{{ libelles[demande.statut] }}</td>

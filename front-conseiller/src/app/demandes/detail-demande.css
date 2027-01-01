@@ -1,0 +1,29 @@
+section {
+  margin-top: 2rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(8rem, 14rem) 1fr;
+  margin: 0;
+}
+
+dt,
+dd {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #d9e0e7;
+}
+
+dt,
+small {
+  color: #52606d;
+}
+
+.erreur {
+  color: #b42318;
+}

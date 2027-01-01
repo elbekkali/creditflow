@@ -4,6 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import localeFr from '@angular/common/locales/fr';
 import { LOCALE_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Demande } from './demande.model';
 import { ListeDemandes } from './liste-demandes';
 
@@ -25,6 +26,7 @@ describe('ListeDemandes', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideRouter([]),
         { provide: LOCALE_ID, useValue: 'fr' },
       ],
     });
@@ -56,6 +58,13 @@ describe('ListeDemandes', () => {
 
     expect(texte()).toContain('dc92b42b');
     expect(texte()).toContain('60 mois');
+  });
+
+  it('mène au détail de la demande', async () => {
+    await repondre('/api/demandes?page=0&taille=10&statut=A_ETUDIER', [DEMANDE], 1);
+
+    const lien: HTMLAnchorElement | null = fixture.nativeElement.querySelector('tbody a');
+    expect(lien?.getAttribute('href')).toBe('/demandes/' + DEMANDE.id);
   });
 
   it('affiche un message quand la liste est vide', async () => {

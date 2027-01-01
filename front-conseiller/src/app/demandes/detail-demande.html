@@ -1,0 +1,56 @@
+<a routerLink="/demandes">← Retour à la liste</a>
+
+<h1>Demande {{ id().slice(0, 8) }}</h1>
+
+<section aria-labelledby="titre-credit">
+  <h2 id="titre-credit">Crédit demandé</h2>
+  @if (demande.error()) {
+    <p role="alert" class="erreur">Impossible de charger cette demande.</p>
+  } @else if (demande.hasValue()) {
+    <dl>
+      <dt>Montant</dt>
+      <dd>{{ demande.value().montant | currency: 'EUR' }}</dd>
+      <dt>Durée</dt>
+      <dd>{{ demande.value().dureeEnMois }} mois</dd>
+      <dt>Statut</dt>
+      <dd>{{ libellesStatut[demande.value().statut] }}</dd>
+    </dl>
+  } @else {
+    <p role="status">Chargement de la demande…</p>
+  }
+</section>
+
+<section aria-labelledby="titre-scoring">
+  <h2 id="titre-scoring">Scoring</h2>
+  @if (scoring.error()) {
+    <p role="alert" class="erreur">Impossible de charger le scoring.</p>
+  } @else if (scoring.isLoading()) {
+    <p role="status">Chargement du scoring…</p>
+  } @else if (scoring.value(); as dossier) {
+    <dl>
+      <dt>Avis</dt>
+      <dd>
+        <strong>{{ libellesAvis[dossier.avis] }}</strong>
+      </dd>
+      <dt>Motif</dt>
+      <dd>{{ dossier.motif }}</dd>
+      <dt>Taux d'endettement</dt>
+      <dd>
+        {{ dossier.tauxEndettement | number: '1.0-2' }} %
+        <small>(seuil {{ dossier.seuil | number }} %, plafond {{ dossier.plafond | number }} %)</small>
+      </dd>
+      <dt>Revenus mensuels</dt>
+      <dd>{{ dossier.revenusMensuels | currency: 'EUR' }}</dd>
+      <dt>Charges mensuelles</dt>
+      <dd>{{ dossier.chargesMensuelles | currency: 'EUR' }}</dd>
+      <dt>Nouvelle mensualité</dt>
+      <dd>{{ dossier.mensualite | currency: 'EUR' }}</dd>
+      <dt>FICP (simulé)</dt>
+      <dd>{{ dossier.ficheAuFicp ? 'Inscrit' : 'Non inscrit' }}</dd>
+      <dt>Évalué le</dt>
+      <dd>{{ dossier.date | date: "d MMMM y 'à' HH:mm" }}</dd>
+    </dl>
+  } @else {
+    <p>Cette demande n'a pas encore été évaluée.</p>
+  }
+</section>

@@ -1,4 +1,4 @@
-package fr.creditflow.demande.infrastructure.out.kafka;
+package fr.creditflow.demande.infrastructure.out.outbox;
 
 import static fr.creditflow.demande.infrastructure.config.KafkaConfiguration.TOPIC_DEMANDE_ACCEPTEE;
 import static fr.creditflow.demande.infrastructure.config.KafkaConfiguration.TOPIC_DEMANDE_REFUSEE;
@@ -7,18 +7,17 @@ import fr.creditflow.demande.application.port.out.PublierDecision;
 import fr.creditflow.demande.domain.DemandeAcceptee;
 import fr.creditflow.demande.domain.DemandeRefusee;
 import fr.creditflow.demande.domain.EvenementDecision;
-import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
-public class PublierDecisionKafka implements PublierDecision {
+public class PublierDecisionOutbox implements PublierDecision {
 
-    private final KafkaTemplate<String, String> kafkaTemplate;
+    private final MessageOutboxRepository messages;
     private final JsonMapper jsonMapper;
 
-    public PublierDecisionKafka(KafkaTemplate<String, String> kafkaTemplate, JsonMapper jsonMapper) {
-        this.kafkaTemplate = kafkaTemplate;
+    PublierDecisionOutbox(MessageOutboxRepository messages, JsonMapper jsonMapper) {
+        this.messages = messages;
         this.jsonMapper = jsonMapper;
     }
 
@@ -28,7 +27,7 @@ public class PublierDecisionKafka implements PublierDecision {
             case DemandeAcceptee acceptee -> TOPIC_DEMANDE_ACCEPTEE;
             case DemandeRefusee refusee -> TOPIC_DEMANDE_REFUSEE;
         };
-        kafkaTemplate.send(topic, evenement.idDemande().toString(),
-                jsonMapper.writeValueAsString(evenement));
+        String payload = jsonMapper.writeValueAsString(evenement);
+        messages.save(new MessageOutbox(topic, evenement.idDemande().toString(), payload));
     }
 }

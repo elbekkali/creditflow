@@ -10,6 +10,12 @@ spring:
     consumer:
       group-id: contrat-service
       auto-offset-reset: earliest
+    producer:
+      properties:
+        # Si Kafka est arrêté, échouer vite : le relais réessaiera
+        "[max.block.ms]": 5000
+        "[request.timeout.ms]": 5000
+        "[delivery.timeout.ms]": 8000
   jpa:
     open-in-view: false
     hibernate:

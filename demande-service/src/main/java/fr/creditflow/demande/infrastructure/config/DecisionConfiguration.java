@@ -7,6 +7,7 @@ import fr.creditflow.demande.application.port.out.PublierDecision;
 import fr.creditflow.demande.application.service.DeciderDemandeService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.transaction.support.TransactionOperations;
 
 @Configuration
 public class DecisionConfiguration {
@@ -15,7 +16,10 @@ public class DecisionConfiguration {
     DeciderDemandeUseCase deciderDemandeUseCase(
             DemandeRepository demandeRepository,
             PublierDecision publierDecision,
-            SimulerCreditUseCase simulerCredit) {
-        return new DeciderDemandeService(demandeRepository, publierDecision, simulerCredit);
+            SimulerCreditUseCase simulerCredit,
+            TransactionOperations transactions) {
+        var service = new DeciderDemandeService(demandeRepository, publierDecision, simulerCredit);
+        return (idDemande, decision, motif) -> transactions.executeWithoutResult(
+                transaction -> service.decider(idDemande, decision, motif));
     }
 }

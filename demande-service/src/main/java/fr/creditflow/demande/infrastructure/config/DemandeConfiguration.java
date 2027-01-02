@@ -12,6 +12,7 @@ import fr.creditflow.demande.application.service.ConsulterDemandeService;
 import fr.creditflow.demande.application.service.SoumettreDemandeService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.transaction.support.TransactionOperations;
 
 @Configuration
 public class DemandeConfiguration {
@@ -20,16 +21,21 @@ public class DemandeConfiguration {
     AppliquerScoringUseCase appliquerScoringUseCase(
             DemandeRepository demandeRepository,
             PublierDecision publierDecision,
-            SimulerCreditUseCase simulerCredit) {
-        return new AppliquerScoringService(demandeRepository, publierDecision, simulerCredit);
+            SimulerCreditUseCase simulerCredit,
+            TransactionOperations transactions) {
+        var service = new AppliquerScoringService(demandeRepository, publierDecision, simulerCredit);
+        return (idDemande, avis, motif) -> transactions.executeWithoutResult(
+                transaction -> service.appliquer(idDemande, avis, motif));
     }
 
     @Bean
     SoumettreDemandeUseCase soumettreDemandeUseCase(
             DemandeRepository demandeRepository,
             PublierEvenement publierEvenement,
-            SimulerCreditUseCase simulerCredit) {
-        return new SoumettreDemandeService(demandeRepository, publierEvenement, simulerCredit);
+            SimulerCreditUseCase simulerCredit,
+            TransactionOperations transactions) {
+        var service = new SoumettreDemandeService(demandeRepository, publierEvenement, simulerCredit);
+        return commande -> transactions.execute(transaction -> service.soumettre(commande));
     }
 
     @Bean

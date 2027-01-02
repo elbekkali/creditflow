@@ -26,7 +26,8 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
 @WebMvcTest(DemandeController.class)
-@Import({CasUsageConfiguration.class, DemandeConfiguration.class, DemandeRepositoryMemoire.class})
+@Import({CasUsageConfiguration.class, DemandeConfiguration.class, DemandeRepositoryMemoire.class,
+        SansTransaction.class})
 class DemandeControllerTest {
 
     private static final String DEMANDE_VALIDE = """

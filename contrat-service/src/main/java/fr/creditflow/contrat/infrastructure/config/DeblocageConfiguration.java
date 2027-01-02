@@ -9,6 +9,7 @@ import fr.creditflow.contrat.application.service.DebloquerFondsService;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.annotation.EnableScheduling;
+import org.springframework.transaction.support.TransactionOperations;
 
 @Configuration
 @EnableScheduling
@@ -19,8 +20,10 @@ public class DeblocageConfiguration {
             TrouverContratsSignes trouverContratsSignes,
             ContratRepository contratRepository,
             PublierFondsDebloques publierFondsDebloques,
-            Horloge horloge) {
-        return new DebloquerFondsService(
+            Horloge horloge,
+            TransactionOperations transactions) {
+        var service = new DebloquerFondsService(
                 trouverContratsSignes, contratRepository, publierFondsDebloques, horloge);
+        return () -> transactions.execute(transaction -> service.debloquer());
     }
 }

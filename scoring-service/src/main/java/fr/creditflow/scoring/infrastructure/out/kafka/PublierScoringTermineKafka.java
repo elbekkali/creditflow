@@ -22,6 +22,8 @@ public class PublierScoringTermineKafka implements PublierScoringTermine {
     @Override
     public void publier(ScoringTermine evenement) {
         String json = jsonMapper.writeValueAsString(evenement);
-        kafkaTemplate.send(TOPIC_SCORING_TERMINE, evenement.idDemande().toString(), json);
+        // On attend la réponse de Kafka : en cas d'échec, le message reçu sera relu
+        kafkaTemplate.send(TOPIC_SCORING_TERMINE, evenement.idDemande().toString(), json)
+                .join();
     }
 }

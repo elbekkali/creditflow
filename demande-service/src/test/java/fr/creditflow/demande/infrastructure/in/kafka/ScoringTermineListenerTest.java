@@ -34,7 +34,8 @@ class ScoringTermineListenerTest {
         repository.enregistrer(demande);
 
         kafkaTemplate.send("scoring-termine", demande.id().toString(), """
-                {"idDemande": "%s", "avis": "FAVORABLE", "motif": "Taux acceptable"}
+                {"idEvenement": "7a1d5a5e-3c0e-4b7e-9a55-0d1f5c1b2a33",
+                 "idDemande": "%s", "avis": "FAVORABLE", "motif": "Taux acceptable"}
                 """.formatted(demande.id()));
 
         await().atMost(Duration.ofSeconds(20)).untilAsserted(() ->

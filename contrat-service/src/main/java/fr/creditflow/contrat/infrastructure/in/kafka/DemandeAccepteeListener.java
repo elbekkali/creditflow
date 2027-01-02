@@ -8,6 +8,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.databind.json.JsonMapper;
 
 @Component
@@ -17,15 +18,26 @@ public class DemandeAccepteeListener {
 
     private final CreerContratUseCase creerContrat;
     private final JsonMapper jsonMapper;
+    private final EvenementsTraites evenementsTraites;
 
-    public DemandeAccepteeListener(CreerContratUseCase creerContrat, JsonMapper jsonMapper) {
+    public DemandeAccepteeListener(
+            CreerContratUseCase creerContrat,
+            JsonMapper jsonMapper,
+            EvenementsTraites evenementsTraites) {
         this.creerContrat = creerContrat;
         this.jsonMapper = jsonMapper;
+        this.evenementsTraites = evenementsTraites;
     }
 
     @KafkaListener(topics = TOPIC_DEMANDE_ACCEPTEE)
+    @Transactional
     public void recevoir(String json) {
         DemandeAccepteeMessage message = jsonMapper.readValue(json, DemandeAccepteeMessage.class);
+        if (!evenementsTraites.premiereFois(message.idEvenement())) {
+            LOG.info("Événement {} déjà traité, ignoré", message.idEvenement());
+            return;
+        }
+        
         creerContrat.creer(new CreerContratCommande(
                 message.idDemande(),
                 message.montant(),

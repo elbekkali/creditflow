@@ -8,6 +8,7 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.UUID;
 
 @Entity
@@ -23,6 +24,8 @@ class ContratEntite {
     private BigDecimal mensualite;
     @Enumerated(EnumType.STRING)
     private StatutContrat statut;
+    private String codeSignature;
+    private Instant dateSignature;
 
     protected ContratEntite() {
     }
@@ -36,11 +39,14 @@ class ContratEntite {
         entite.tauxAnnuel = contrat.tauxAnnuel();
         entite.mensualite = contrat.mensualite();
         entite.statut = contrat.statut();
+        entite.codeSignature = contrat.codeSignature();
+        entite.dateSignature = contrat.dateSignature();
         return entite;
     }
 
     Contrat versDomaine() {
         return Contrat.reconstituer(
-                id, idDemande, montant, dureeEnMois, tauxAnnuel, mensualite, statut);
+                id, idDemande, montant, dureeEnMois, tauxAnnuel, mensualite, statut,
+                codeSignature, dateSignature);
     }
 }

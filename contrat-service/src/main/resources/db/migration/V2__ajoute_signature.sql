@@ -1,0 +1,2 @@
+ALTER TABLE contrat ADD COLUMN code_signature VARCHAR(6);
+ALTER TABLE contrat ADD COLUMN date_signature TIMESTAMP WITH TIME ZONE;

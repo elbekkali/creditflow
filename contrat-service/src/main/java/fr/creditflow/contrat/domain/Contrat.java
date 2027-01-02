@@ -1,6 +1,7 @@
 package fr.creditflow.contrat.domain;
 
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -13,6 +14,8 @@ public class Contrat {
     private final BigDecimal tauxAnnuel;
     private final BigDecimal mensualite;
     private StatutContrat statut;
+    private String codeSignature;
+    private Instant dateSignature;
 
     private Contrat(UUID id, UUID idDemande, BigDecimal montant, int dureeEnMois,
             BigDecimal tauxAnnuel, BigDecimal mensualite, StatutContrat statut) {
@@ -38,8 +41,35 @@ public class Contrat {
     }
 
     public static Contrat reconstituer(UUID id, UUID idDemande, BigDecimal montant, int dureeEnMois,
-            BigDecimal tauxAnnuel, BigDecimal mensualite, StatutContrat statut) {
-        return new Contrat(id, idDemande, montant, dureeEnMois, tauxAnnuel, mensualite, statut);
+            BigDecimal tauxAnnuel, BigDecimal mensualite, StatutContrat statut,
+            String codeSignature, Instant dateSignature) {
+        Contrat contrat = new Contrat(
+                id, idDemande, montant, dureeEnMois, tauxAnnuel, mensualite, statut);
+        contrat.codeSignature = codeSignature;
+        contrat.dateSignature = dateSignature;
+        return contrat;
+    }
+
+    /** Prépare la signature : un nouveau code remplace le précédent. */
+    public void demanderSignature(String code) {
+        verifierASigner();
+        codeSignature = code;
+    }
+
+    public void signer(String code, Instant date) {
+        verifierASigner();
+        if (code == null || !code.equals(codeSignature)) {
+            throw new CodeSignatureInvalideException();
+        }
+        statut = StatutContrat.SIGNE;
+        dateSignature = date;
+        codeSignature = null;
+    }
+
+    private void verifierASigner() {
+        if (statut != StatutContrat.A_SIGNER) {
+            throw new ContratDejaSigneException();
+        }
     }
 
     public List<Echeance> echeancier() {
@@ -53,6 +83,8 @@ public class Contrat {
     public BigDecimal tauxAnnuel() { return tauxAnnuel; }
     public BigDecimal mensualite() { return mensualite; }
     public StatutContrat statut() { return statut; }
+    public String codeSignature() { return codeSignature; }
+    public Instant dateSignature() { return dateSignature; }
 
     @Override
     public boolean equals(Object autre) {

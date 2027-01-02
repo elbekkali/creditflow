@@ -3,6 +3,7 @@ package fr.creditflow.contrat.infrastructure.in.rest;
 import fr.creditflow.contrat.domain.Contrat;
 import fr.creditflow.contrat.domain.StatutContrat;
 import java.math.BigDecimal;
+import java.time.Instant;
 import java.util.UUID;
 
 public record ContratReponse(
@@ -12,7 +13,8 @@ public record ContratReponse(
         int dureeEnMois,
         BigDecimal tauxAnnuel,
         BigDecimal mensualite,
-        StatutContrat statut) {
+        StatutContrat statut,
+        Instant dateSignature) {
 
     static ContratReponse depuis(Contrat contrat) {
         return new ContratReponse(
@@ -22,6 +24,7 @@ public record ContratReponse(
                 contrat.dureeEnMois(),
                 contrat.tauxAnnuel(),
                 contrat.mensualite(),
-                contrat.statut());
+                contrat.statut(),
+                contrat.dateSignature());
     }
 }

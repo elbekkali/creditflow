@@ -32,7 +32,8 @@ class ContratControllerTest {
     void renvoieLeContratDeLaDemande() throws Exception {
         when(consulterContrat.consulterParDemande(ID_DEMANDE)).thenReturn(Contrat.reconstituer(
                 UUID.randomUUID(), ID_DEMANDE, new BigDecimal("15000"), 60,
-                new BigDecimal("5"), new BigDecimal("283.07"), StatutContrat.A_SIGNER));
+                new BigDecimal("5"), new BigDecimal("283.07"), StatutContrat.A_SIGNER,
+                null, null));
 
         mockMvc.perform(get("/contrats").param("idDemande", ID_DEMANDE.toString()))
                 .andExpect(status().isOk())

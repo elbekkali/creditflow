@@ -9,9 +9,15 @@ import org.springframework.kafka.config.TopicBuilder;
 public class KafkaConfiguration {
 
     public static final String TOPIC_DEMANDE_ACCEPTEE = "demande-acceptee";
+    public static final String TOPIC_FONDS_DEBLOQUES = "fonds-debloques";
 
     @Bean
     NewTopic topicDemandeAcceptee() {
         return TopicBuilder.name(TOPIC_DEMANDE_ACCEPTEE).partitions(3).replicas(1).build();
+    }
+
+    @Bean
+    NewTopic topicFondsDebloques() {
+        return TopicBuilder.name(TOPIC_FONDS_DEBLOQUES).partitions(3).replicas(1).build();
     }
 }

@@ -22,6 +22,7 @@ public class Contrat {
     private String codeSignature;
     private Instant dateSignature;
     private Instant dateRetractation;
+    private Instant dateDeblocage;
 
     private Contrat(UUID id, UUID idDemande, BigDecimal montant, int dureeEnMois,
             BigDecimal tauxAnnuel, BigDecimal mensualite, StatutContrat statut) {
@@ -48,12 +49,14 @@ public class Contrat {
 
     public static Contrat reconstituer(UUID id, UUID idDemande, BigDecimal montant, int dureeEnMois,
             BigDecimal tauxAnnuel, BigDecimal mensualite, StatutContrat statut,
-            String codeSignature, Instant dateSignature, Instant dateRetractation) {
+            String codeSignature, Instant dateSignature, Instant dateRetractation,
+            Instant dateDeblocage) {
         Contrat contrat = new Contrat(
                 id, idDemande, montant, dureeEnMois, tauxAnnuel, mensualite, statut);
         contrat.codeSignature = codeSignature;
         contrat.dateSignature = dateSignature;
         contrat.dateRetractation = dateRetractation;
+        contrat.dateDeblocage = dateDeblocage;
         return contrat;
     }
 
@@ -90,6 +93,23 @@ public class Contrat {
         dateRetractation = date;
     }
 
+    /** Choix du projet : on attend la fin du délai de rétractation. */
+    public boolean peutEtreDebloque(Instant date) {
+        if (statut != StatutContrat.SIGNE) {
+            return false;
+        }
+        LocalDate jourDate = date.atZone(PARIS).toLocalDate();
+        return jourDate.isAfter(dernierJourRetractation());
+    }
+
+    public void debloquerFonds(Instant date) {
+        if (!peutEtreDebloque(date)) {
+            throw new DeblocageImpossibleException();
+        }
+        statut = StatutContrat.FONDS_DEBLOQUES;
+        dateDeblocage = date;
+    }
+
     private void verifierASigner() {
         if (statut != StatutContrat.A_SIGNER) {
             throw new ContratDejaSigneException();
@@ -110,6 +130,7 @@ public class Contrat {
     public String codeSignature() { return codeSignature; }
     public Instant dateSignature() { return dateSignature; }
     public Instant dateRetractation() { return dateRetractation; }
+    public Instant dateDeblocage() { return dateDeblocage; }
 
     @Override
     public boolean equals(Object autre) {

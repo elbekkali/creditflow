@@ -16,7 +16,8 @@ public record ContratReponse(
         BigDecimal mensualite,
         StatutContrat statut,
         Instant dateSignature,
-        LocalDate dernierJourRetractation) {
+        LocalDate dernierJourRetractation,
+        Instant dateDeblocage) {
 
     static ContratReponse depuis(Contrat contrat) {
         return new ContratReponse(
@@ -28,6 +29,7 @@ public record ContratReponse(
                 contrat.mensualite(),
                 contrat.statut(),
                 contrat.dateSignature(),
-                contrat.dateSignature() == null ? null : contrat.dernierJourRetractation());
+                contrat.dateSignature() == null ? null : contrat.dernierJourRetractation(),
+                contrat.dateDeblocage());
     }
 }

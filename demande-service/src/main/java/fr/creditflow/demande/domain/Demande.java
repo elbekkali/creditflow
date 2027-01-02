@@ -57,6 +57,18 @@ public class Demande {
     public void accepter() { changerStatut(StatutDemande.ACCEPTEE); }
     public void refuser() { changerStatut(StatutDemande.REFUSEE); }
 
+    /** Résultat du scoring. Un refus automatique conserve son motif. */
+    public void appliquerAvis(AvisScoring avis, String motif) {
+        switch (avis) {
+            case FAVORABLE -> accepter();
+            case A_ETUDIER -> mettreAEtude();
+            case DEFAVORABLE -> {
+                refuser();
+                motifDecision = motif;
+            }
+        }
+    }
+
     /** Décision prise par un conseiller, après l'avis « à étudier » du scoring. */
     public void decider(DecisionConseiller decision, String motif) {
         if (statut != StatutDemande.A_ETUDIER) {

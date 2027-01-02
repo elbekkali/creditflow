@@ -5,5 +5,5 @@ import java.util.UUID;
 
 public interface AppliquerScoringUseCase {
 
-    void appliquer(UUID idDemande, AvisScoring avis);
+    void appliquer(UUID idDemande, AvisScoring avis, String motif);
 }

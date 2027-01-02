@@ -1,0 +1,27 @@
+package fr.creditflow.contrat.infrastructure.in.rest;
+
+import fr.creditflow.contrat.domain.Contrat;
+import fr.creditflow.contrat.domain.StatutContrat;
+import java.math.BigDecimal;
+import java.util.UUID;
+
+public record ContratReponse(
+        UUID id,
+        UUID idDemande,
+        BigDecimal montant,
+        int dureeEnMois,
+        BigDecimal tauxAnnuel,
+        BigDecimal mensualite,
+        StatutContrat statut) {
+
+    static ContratReponse depuis(Contrat contrat) {
+        return new ContratReponse(
+                contrat.id(),
+                contrat.idDemande(),
+                contrat.montant(),
+                contrat.dureeEnMois(),
+                contrat.tauxAnnuel(),
+                contrat.mensualite(),
+                contrat.statut());
+    }
+}

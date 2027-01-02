@@ -7,6 +7,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import fr.creditflow.demande.application.port.out.DemandeRepository;
+import fr.creditflow.demande.application.port.out.PublierDecision;
 import fr.creditflow.demande.application.port.out.PublierEvenement;
 import fr.creditflow.demande.domain.DecisionConseiller;
 import fr.creditflow.demande.domain.Demande;
@@ -35,6 +36,9 @@ class DemandeControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @MockitoBean
+    private PublierDecision publierDecision;
 
     @MockitoBean
     private PublierEvenement publierEvenement;

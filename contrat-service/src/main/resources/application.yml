@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: contrat-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/contrat}
+    username: ${DB_USER:creditflow}
+    password: ${DB_PASSWORD:creditflow}
+  kafka:
+    bootstrap-servers: ${KAFKA_SERVERS:localhost:9092}
+    consumer:
+      group-id: contrat-service
+      auto-offset-reset: earliest
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+server:
+  port: 8082

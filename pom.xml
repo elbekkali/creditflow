@@ -23,5 +23,6 @@
   <modules>
     <module>demande-service</module>
     <module>scoring-service</module>
+    <module>contrat-service</module>
   </modules>
 </project>

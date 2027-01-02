@@ -20,7 +20,8 @@ class DeciderDemandeServiceTest {
     private final DemandeRepositoryEnMemoire repository = new DemandeRepositoryEnMemoire();
     private final List<EvenementDecision> evenements = new ArrayList<>();
     private final DeciderDemandeService service =
-            new DeciderDemandeService(repository, evenements::add);
+            new DeciderDemandeService(repository, evenements::add,
+                    new SimulerCreditService(new BigDecimal("5")));
     private final Demande demande = Demande.creer(new BigDecimal("15000"), 60,
             new SituationFinanciere(new BigDecimal("3000"), new BigDecimal("1200")));
 

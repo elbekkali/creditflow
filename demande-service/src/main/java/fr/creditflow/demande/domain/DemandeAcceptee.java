@@ -9,10 +9,13 @@ public record DemandeAcceptee(
         Instant date,
         UUID idDemande,
         BigDecimal montant,
-        int dureeEnMois) implements EvenementDecision {
+        int dureeEnMois,
+        BigDecimal tauxAnnuel,
+        BigDecimal mensualite) implements EvenementDecision {
 
-    public static DemandeAcceptee depuis(Demande demande) {
+    public static DemandeAcceptee depuis(Demande demande, Simulation simulation) {
         return new DemandeAcceptee(UUID.randomUUID(), Instant.now(),
-                demande.id(), demande.montant(), demande.dureeEnMois());
+                demande.id(), demande.montant(), demande.dureeEnMois(),
+                simulation.tauxAnnuel(), simulation.mensualite());
     }
 }

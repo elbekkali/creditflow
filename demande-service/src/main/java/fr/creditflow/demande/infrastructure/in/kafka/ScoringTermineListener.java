@@ -25,7 +25,7 @@ public class ScoringTermineListener {
     @KafkaListener(topics = TOPIC_SCORING_TERMINE)
     public void recevoir(String json) {
         ScoringTermineMessage message = jsonMapper.readValue(json, ScoringTermineMessage.class);
-        appliquerScoring.appliquer(message.idDemande(), message.avis());
+        appliquerScoring.appliquer(message.idDemande(), message.avis(), message.motif());
         LOG.info("Avis {} reçu pour la demande {}", message.avis(), message.idDemande());
     }
 }

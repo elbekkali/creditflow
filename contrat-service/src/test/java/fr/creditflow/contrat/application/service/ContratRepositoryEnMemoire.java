@@ -18,6 +18,13 @@ class ContratRepositoryEnMemoire implements ContratRepository {
     }
 
     @Override
+    public Optional<Contrat> trouverParId(UUID id) {
+        return contrats.stream()
+                .filter(contrat -> contrat.id().equals(id))
+                .findFirst();
+    }
+
+    @Override
     public Optional<Contrat> trouverParDemande(UUID idDemande) {
         return contrats.stream()
                 .filter(contrat -> contrat.idDemande().equals(idDemande))

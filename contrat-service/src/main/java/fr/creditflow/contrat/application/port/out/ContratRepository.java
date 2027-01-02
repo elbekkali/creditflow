@@ -8,5 +8,7 @@ public interface ContratRepository {
 
     void enregistrer(Contrat contrat);
 
+    Optional<Contrat> trouverParId(UUID id);
+
     Optional<Contrat> trouverParDemande(UUID idDemande);
 }

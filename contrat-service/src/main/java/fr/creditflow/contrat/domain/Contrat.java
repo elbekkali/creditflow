@@ -1,6 +1,7 @@
 package fr.creditflow.contrat.domain;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.UUID;
 
 public class Contrat {
@@ -39,6 +40,10 @@ public class Contrat {
     public static Contrat reconstituer(UUID id, UUID idDemande, BigDecimal montant, int dureeEnMois,
             BigDecimal tauxAnnuel, BigDecimal mensualite, StatutContrat statut) {
         return new Contrat(id, idDemande, montant, dureeEnMois, tauxAnnuel, mensualite, statut);
+    }
+
+    public List<Echeance> echeancier() {
+        return Echeancier.calculer(montant, dureeEnMois, tauxAnnuel, mensualite);
     }
 
     public UUID id() { return id; }

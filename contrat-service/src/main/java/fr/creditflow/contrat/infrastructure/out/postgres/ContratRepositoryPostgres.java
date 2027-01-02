@@ -21,6 +21,11 @@ public class ContratRepositoryPostgres implements ContratRepository {
     }
 
     @Override
+    public Optional<Contrat> trouverParId(UUID id) {
+        return jpaRepository.findById(id).map(ContratEntite::versDomaine);
+    }
+
+    @Override
     public Optional<Contrat> trouverParDemande(UUID idDemande) {
         return jpaRepository.findByIdDemande(idDemande).map(ContratEntite::versDomaine);
     }

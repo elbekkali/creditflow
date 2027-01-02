@@ -47,6 +47,6 @@ class ContratControllerTest {
 
         mockMvc.perform(get("/contrats").param("idDemande", ID_DEMANDE.toString()))
                 .andExpect(status().isNotFound())
-                .andExpect(jsonPath("$.detail").value("Aucun contrat pour cette demande"));
+                .andExpect(jsonPath("$.detail").value("Contrat introuvable"));
     }
 }

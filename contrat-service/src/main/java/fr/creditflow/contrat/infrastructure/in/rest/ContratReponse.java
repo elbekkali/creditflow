@@ -4,6 +4,7 @@ import fr.creditflow.contrat.domain.Contrat;
 import fr.creditflow.contrat.domain.StatutContrat;
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
 import java.util.UUID;
 
 public record ContratReponse(
@@ -14,7 +15,8 @@ public record ContratReponse(
         BigDecimal tauxAnnuel,
         BigDecimal mensualite,
         StatutContrat statut,
-        Instant dateSignature) {
+        Instant dateSignature,
+        LocalDate dernierJourRetractation) {
 
     static ContratReponse depuis(Contrat contrat) {
         return new ContratReponse(
@@ -25,6 +27,7 @@ public record ContratReponse(
                 contrat.tauxAnnuel(),
                 contrat.mensualite(),
                 contrat.statut(),
-                contrat.dateSignature());
+                contrat.dateSignature(),
+                contrat.dateSignature() == null ? null : contrat.dernierJourRetractation());
     }
 }

@@ -1,0 +1,1 @@
+ALTER TABLE contrat ADD COLUMN date_retractation TIMESTAMP WITH TIME ZONE;

@@ -2,10 +2,15 @@ package fr.creditflow.contrat.domain;
 
 import java.math.BigDecimal;
 import java.time.Instant;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import java.util.UUID;
 
 public class Contrat {
+
+    private static final int DELAI_RETRACTATION_EN_JOURS = 14;
+    private static final ZoneId PARIS = ZoneId.of("Europe/Paris");
 
     private final UUID id;
     private final UUID idDemande;
@@ -16,6 +21,7 @@ public class Contrat {
     private StatutContrat statut;
     private String codeSignature;
     private Instant dateSignature;
+    private Instant dateRetractation;
 
     private Contrat(UUID id, UUID idDemande, BigDecimal montant, int dureeEnMois,
             BigDecimal tauxAnnuel, BigDecimal mensualite, StatutContrat statut) {
@@ -42,11 +48,12 @@ public class Contrat {
 
     public static Contrat reconstituer(UUID id, UUID idDemande, BigDecimal montant, int dureeEnMois,
             BigDecimal tauxAnnuel, BigDecimal mensualite, StatutContrat statut,
-            String codeSignature, Instant dateSignature) {
+            String codeSignature, Instant dateSignature, Instant dateRetractation) {
         Contrat contrat = new Contrat(
                 id, idDemande, montant, dureeEnMois, tauxAnnuel, mensualite, statut);
         contrat.codeSignature = codeSignature;
         contrat.dateSignature = dateSignature;
+        contrat.dateRetractation = dateRetractation;
         return contrat;
     }
 
@@ -64,6 +71,23 @@ public class Contrat {
         statut = StatutContrat.SIGNE;
         dateSignature = date;
         codeSignature = null;
+    }
+
+    /** Le jour de la signature ne compte pas : signé le 2, dernier jour le 16. */
+    public LocalDate dernierJourRetractation() {
+        return dateSignature.atZone(PARIS).toLocalDate().plusDays(DELAI_RETRACTATION_EN_JOURS);
+    }
+
+    public void seRetracter(Instant date) {
+        if (statut != StatutContrat.SIGNE) {
+            throw new RetractationImpossibleException("Seul un contrat signé peut être rétracté");
+        }
+        LocalDate jourDemande = date.atZone(PARIS).toLocalDate();
+        if (jourDemande.isAfter(dernierJourRetractation())) {
+            throw new RetractationImpossibleException("Le délai de rétractation est dépassé");
+        }
+        statut = StatutContrat.RETRACTE;
+        dateRetractation = date;
     }
 
     private void verifierASigner() {
@@ -85,6 +109,7 @@ public class Contrat {
     public StatutContrat statut() { return statut; }
     public String codeSignature() { return codeSignature; }
     public Instant dateSignature() { return dateSignature; }
+    public Instant dateRetractation() { return dateRetractation; }
 
     @Override
     public boolean equals(Object autre) {

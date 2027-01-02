@@ -26,6 +26,7 @@ class ContratEntite {
     private StatutContrat statut;
     private String codeSignature;
     private Instant dateSignature;
+    private Instant dateRetractation;
 
     protected ContratEntite() {
     }
@@ -41,12 +42,13 @@ class ContratEntite {
         entite.statut = contrat.statut();
         entite.codeSignature = contrat.codeSignature();
         entite.dateSignature = contrat.dateSignature();
+        entite.dateRetractation = contrat.dateRetractation();
         return entite;
     }
 
     Contrat versDomaine() {
         return Contrat.reconstituer(
                 id, idDemande, montant, dureeEnMois, tauxAnnuel, mensualite, statut,
-                codeSignature, dateSignature);
+                codeSignature, dateSignature, dateRetractation);
     }
 }
